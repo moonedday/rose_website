@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clothing Store</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Bebas Neue', 'Lato', sans-serif;
+        }
+
+        body {
+            background-color: #1f1f1f;
+            color: white;
+        }
+
+        header {
+            width: 100%;
+            height: 95px;
+            background-color: #1f1f1f;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 55px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo img {
+            width: 150px;
+            height: auto;
+            display: block;
+        }
+
+        .bag {
+            position: relative;
+            font-size: 36px;
+            cursor: pointer;
+        }
+
+        .badge {
+            position: absolute;
+            top: -9px;
+            right: -12px;
+            background-color: red;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            min-width: 23px;
+            height: 23px;
+            padding: 0 6px;
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #1f1f1f;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 60px 20px 30px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #cfcfcf;
+        }
+
+        .products {
+            width: 85%;
+            margin: 40px auto;
+        }
+
+        .product-row {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            width: 320px;
+            background-color: #2f2f2f;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+            text-align: center;
+            padding-bottom: 22px;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            background-color: #383838;
+        }
+
+        .card img {
+            width: 100%;
+            height: 330px;
+            object-fit: cover;
+            background-color: #444;
+        }
+
+        .card h3 {
+            font-size: 24px;
+            margin: 18px 0 8px;
+        }
+
+        .card p {
+            font-size: 18px;
+            color: #d0d0d0;
+            margin-bottom: 18px;
+        }
+
+        button {
+            background-color: white;
+            color: #111;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #dcdcdc;
+        }
+
+        .preview-section {
+            width: 85%;
+            margin: 60px auto;
+            background-color: #2f2f2f;
+            border-radius: 20px;
+            padding: 35px;
+            display: none;
+            gap: 40px;
+            align-items: center;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+        }
+
+        .preview-section img {
+            width: 45%;
+            max-height: 520px;
+            object-fit: cover;
+            border-radius: 16px;
+            background-color: #444;
+        }
+
+        .preview-info {
+            width: 55%;
+        }
+
+        .preview-info h2 {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .preview-info .price {
+            font-size: 24px;
+            color: #f1f1f1;
+            margin-bottom: 20px;
+        }
+
+        .preview-info .description {
+            font-size: 18px;
+            line-height: 1.7;
+            color: #d0d0d0;
+            margin-bottom: 30px;
+            white-space: pre-line;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background-color: #1f1f1f;
+            color: #ccc;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 800px) {
+            .preview-section {
+                flex-direction: column;
+            }
+
+            .preview-section img,
+            .preview-info {
+                width: 100%;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            header {
+                padding: 0 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="fotos/logo.png" alt="Store Logo">
+        </div>
+
+        <div class="bag">
+            🛍️
+            <span class="badge" id="cart-count">0</span>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Wired Youth</h1>
+        <p>Bring you to the best to the best clothing that matches your youth.</p>
+    </section>
+
+    <section class="products">
+        <div class="product-row">
+
+            <div class="card">
+                <img src="fotos/image1.jpeg" alt="Black t-shirt">
+                <h3>Black t-shirt</h3>
+                <p>€14.99</p>
+                <button onclick="showPreview(
+                    'Black t-shirt',
+                    '€14.99',
+                    'fotos/image1.jpeg',
+                    `Description
+
+• Cropped / short fit. 90s / Y2K baby tee style.
+
+• 100% cotton fabric, soft & comfortable.
+
+• Shop sustainable! - All of our items are made to order to help cut down on waste & overproduction.
+
+CARE INSTRUCTIONS:
+- Machine wash max 40°C or 105F
+- Tumble dry on low heat or hang dry
+- Iron on low heat
+- DO NOT bleach the shirt
+- DO NOT dry clean`                )">
+                    Preview
+                </button>
+            </div>
+
+            <div class="card">
+                <img src="fotos/image0.jpeg" alt="Low waist jeans">
+                <h3>Low waist jeans</h3>
+                <p>€44.99</p>
+                <button onclick="showPreview(
+                    'Low waist jeans',
+                    '€44.99',
+                    'fotos/image0.jpeg',
+                    'Featuring a relaxed baggy and classic low waist fit , inspired by late 90s nostalgia '
+                )">
+                    Preview
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="preview-section" id="preview">
+        <img id="preview-image" src="fotos/image0.jpeg" alt="Dress Preview">
+
+        <div class="preview-info">
+            <h2 id="preview-title">Red Elegant Dress</h2>
+            <p class="price" id="preview-price">€59.99</p>
+            <p class="description" id="preview-description">
+                A stylish red dress designed for special occasions.
+            </p>
+            <button onclick="addToCart()">Buy Now</button>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Clothing Store. All rights reserved.</p>
+    </footer>
+
+    <script>
+        let cartCount = 0;
+
+        function showPreview(title, price, image, description) {
+            document.getElementById("preview-title").textContent = title;
+            document.getElementById("preview-price").textContent = price;
+            document.getElementById("preview-image").src = image;
+            document.getElementById("preview-description").textContent = description;
+
+            document.getElementById("preview").style.display = "flex";
+        }
+
+        function addToCart() {
+            cartCount++;
+            document.getElementById("cart-count").textContent = cartCount;
+        }
+    </script>
+
+</body>
+</html>
